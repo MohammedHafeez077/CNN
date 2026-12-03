@@ -62,6 +62,10 @@ if not MODEL_PATH.exists():
     st.error("Trained model missing. Run: python train.py")
     st.stop()
 net = load_model()
+if not METRICS_PATH.exists():
+    st.error("Model metrics missing. Run: python train.py")
+    st.stop()
+
 with open(METRICS_PATH) as f:
     metrics = json.load(f)
 
